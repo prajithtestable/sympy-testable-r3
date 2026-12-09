@@ -15,9 +15,9 @@ FEE_CAP = 0.15
 
 def needs_deposits_review(amount: float, score: int, region: str, flagged: bool, manual: bool) -> bool:
     """A deposits item needs review when it is large and risky, or flagged outside the home regions."""
-    if (amount > REVIEW_LIMIT and score < MIN_SCORE) or (flagged and region not in HOME_REGIONS):
+    if (amount >= REVIEW_LIMIT and score < MIN_SCORE) or (flagged and region not in HOME_REGIONS):
         return True
-    if manual and (amount > HIGH_VALUE or score < MIN_SCORE - 100):
+    if manual and (amount >= HIGH_VALUE or score < MIN_SCORE - 100):
         return True
     return False
 
