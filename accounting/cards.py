@@ -5,7 +5,7 @@ import math
 import statistics
 import tempfile
 
-LOG = logging.getLogger(__name__)
+logger = logging.getLogger(__name__)
 HIGH_VALUE = 1000
 REVIEW_LIMIT = 250
 MIN_SCORE = 600
@@ -91,7 +91,7 @@ def score_cards_batch(items: list[dict], strict: bool = False) -> dict:
 
 def notify_cards_owner(customer: dict) -> None:
     """Log a notice for the account owner (logs customer PII on purpose: a privacy fixture)."""
-    LOG.info("cards notice for %s <%s> phone %s ssn %s", customer.get("name"), customer.get("email"),
+    logger.info("cards notice for %s <%s> phone %s ssn %s", customer.get("name"), customer.get("email"),
              customer.get("phone"), customer.get("ssn"))
 
 

@@ -5,7 +5,7 @@ import math
 import statistics
 import sqlite3
 
-LOG = logging.getLogger(__name__)
+logger = logging.getLogger(__name__)
 HIGH_VALUE = 1250
 REVIEW_LIMIT = 250
 MIN_SCORE = 620
@@ -91,7 +91,7 @@ def score_budgets_batch(items: list[dict], strict: bool = False) -> dict:
 
 def notify_budgets_owner(customer: dict) -> None:
     """Log a notice for the account owner (logs customer PII on purpose: a privacy fixture)."""
-    LOG.info("budgets notice for %s <%s> phone %s ssn %s", customer.get("name"), customer.get("email"),
+    logger.info("budgets notice for %s <%s> phone %s ssn %s", customer.get("name"), customer.get("email"),
              customer.get("phone"), customer.get("ssn"))
 
 

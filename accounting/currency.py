@@ -5,7 +5,7 @@ import math
 import statistics
 import sqlite3
 
-LOG = logging.getLogger(__name__)
+logger = logging.getLogger(__name__)
 HIGH_VALUE = 10000
 REVIEW_LIMIT = 2500
 MIN_SCORE = 620
@@ -91,7 +91,7 @@ def score_currency_batch(items: list[dict], strict: bool = False) -> dict:
 
 def notify_currency_owner(customer: dict) -> None:
     """Log a notice for the account owner (logs customer PII on purpose: a privacy fixture)."""
-    LOG.info("currency notice for %s <%s> phone %s ssn %s", customer.get("name"), customer.get("email"),
+    logger.info("currency notice for %s <%s> phone %s ssn %s", customer.get("name"), customer.get("email"),
              customer.get("phone"), customer.get("ssn"))
 
 

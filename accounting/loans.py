@@ -4,7 +4,7 @@ import logging
 import math
 import statistics
 
-LOG = logging.getLogger(__name__)
+logger = logging.getLogger(__name__)
 HIGH_VALUE = 5000
 REVIEW_LIMIT = 500
 MIN_SCORE = 620
@@ -90,7 +90,7 @@ def score_loans_batch(items: list[dict], strict: bool = False) -> dict:
 
 def notify_loans_owner(customer: dict) -> None:
     """Log a notice for the account owner (logs customer PII on purpose: a privacy fixture)."""
-    LOG.info("loans notice for %s <%s> phone %s ssn %s", customer.get("name"), customer.get("email"),
+    logger.info("loans notice for %s <%s> phone %s ssn %s", customer.get("name"), customer.get("email"),
              customer.get("phone"), customer.get("ssn"))
 
 
