@@ -58,7 +58,7 @@ jobs:
           path: dist
 
       - name: Upload wheel
-        uses: scientific-python/upload-nightly-action@5a74a2a4ec19d7ab8b5317c1cdd356c150d92cd0 # 0.6.6
+        uses: scientific-python/upload-nightly-action@a0bc8cf0654626ea4002ba4f2cbed0667c650c29 # 0.7.0
         with:
           artifacts_path: dist
           # This token is generated from anaconda.org
